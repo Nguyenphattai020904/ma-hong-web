@@ -1,0 +1,26 @@
+---
+import BangGia from "../components/BangGia.astro";
+import CoDau from "../components/CoDau.astro";
+import DatLich from "../components/DatLich.astro";
+import HoiDap from "../components/HoiDap.astro";
+import ThuMong from "../components/ThuMong.astro";
+import Base from "../layouts/Base.astro";
+import { TIEM } from "../tiem.mjs";
+import { so } from "../tinh.mjs";
+---
+
+<Base title="Má Hồng, tiệm nail và trang điểm cô dâu ở Bến Tre" description="Sơn gel hai tay từ 120.000đ. Chọn dáng, màu, họa tiết ngay trên hình bàn tay, thấy giá và thời gian làm rồi đặt lịch.">
+  <header class="dau">
+    <a class="ten-tiem" href="/">Má Hồng</a>
+    <nav aria-label="Trong trang"><a href="#bang-gia">Bảng giá</a><a href="#co-dau">Cô dâu</a><a href="#dat-lich">Đặt lịch</a></nav>
+    <a class="dau-goi" href={`tel:${TIEM.sdt}`}>{so(TIEM.sdt)}</a>
+  </header>
+  <main>
+    <ThuMong />
+    <BangGia />
+    <CoDau />
+    <HoiDap />
+    <DatLich />
+  </main>
+  <script src="../scripts/trang.js"></script>
+</Base>

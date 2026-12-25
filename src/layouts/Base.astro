@@ -1,0 +1,54 @@
+---
+import chu from "../fonts/afacad-latin.woff2?url";
+import chuVi from "../fonts/afacad-vietnamese.woff2?url";
+import to from "../fonts/sansita-latin.woff2?url";
+import toVi from "../fonts/sansita-vietnamese.woff2?url";
+import ChuyenDong from "../components/ChuyenDong.astro";
+import { TIEM } from "../tiem.mjs";
+import { so } from "../tinh.mjs";
+import { DEFS } from "../ve-mong.mjs";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#4b1a36" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/chia-se.jpg", Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/chuyen-dong.js"></script>
+    {[to, toVi, chu, chuVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <aside class="mau" aria-label="Về bản mẫu này">
+      <p>Bản mẫu do <a href="https://nguyenphattai.id.vn/">Nguyễn Phát Tài</a> làm, không nhận khách thật.</p>
+      <ChuyenDong />
+    </aside>
+    <svg class="mau-ve" width="0" height="0" aria-hidden="true" focusable="false"><defs set:html={DEFS} /></svg>
+    <slot />
+    <footer class="chan">
+      <p class="ten-tiem" aria-hidden="true">{TIEM.ten}</p>
+      <div>
+        <p>{TIEM.dia_chi}. Gọi <a href={`tel:${TIEM.sdt}`}>{so(TIEM.sdt)}</a></p>
+        <p>Má Hồng là tiệm giả định. Địa chỉ, giá, số điện thoại và giờ mở cửa đều là dữ liệu mẫu. Lịch bạn đặt thử không gửi đi đâu.</p>
+      </div>
+      <p><a href="https://nguyenphattai.id.vn/dich-vu/">Làm trang như thế này</a></p>
+    </footer>
+  </body>
+</html>

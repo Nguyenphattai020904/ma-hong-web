@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { BO } from "../tiem.mjs";
+import { caBo } from "../ve-bo.mjs";
+---
+
+<Base title="Không có trang này, Má Hồng" description="Đường dẫn sai.">
+  <main class="lac">
+    <div class="lac-hinh" set:html={caBo({ ...BO[3].bo, giua: { dang: "tron", mau: "dau_nanh", hoa: "tron" } }, "lac-")} />
+    <h1>Gãy mất một ngón rồi</h1>
+    <p>Đường dẫn này không có trang nào. <a href="/">Về trang tiệm</a> sơn thử bộ khác.</p>
+  </main>
+</Base>

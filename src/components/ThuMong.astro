@@ -1,0 +1,111 @@
+---
+// Màn đầu và cũng là điểm nhấn: bàn tay sơn thử. Máy chủ vẽ sẵn bộ đầu tiên, scripts/thu.js lo phần bấm.
+import { CHO_MONG, NEP_MONG, veTay } from "../ban-tay.mjs";
+import ChaiSon from "./ChaiSon.astro";
+import { BO, DA, DANG, GEL, HOA, MAU, NGON, TIEM } from "../tiem.mjs";
+import { gio, hoa, mau, dang, so, tien, tinh } from "../tinh.mjs";
+import { caBo, oMong, veMong } from "../ve-bo.mjs";
+import { DANG as HINH, vien } from "../ve-mong.mjs";
+
+const bo = BO[0].bo;
+const t = tinh(bo);
+const dau = bo.cai;
+const VE = [...NGON].reverse();
+---
+
+<section class="san" id="thu-mong" aria-labelledby="ten-trang">
+  <div class="chao">
+    <h1 id="ten-trang">Sơn thử lên hình, ưng rồi hãy ra tiệm</h1>
+    <p>Má Hồng là tiệm nail ba ghế ở phường An Hội, Bến Tre. Có nhận trang điểm cô dâu, tận nhà cũng đi.</p>
+    <dl class="nhanh">
+      <div><dt>Sơn gel hai tay</dt><dd>từ {tien(GEL.gia)}, chừng {gio(GEL.phut)}</dd></div>
+      <div><dt>Mở cửa</dt><dd>{TIEM.mo} giờ sáng tới {TIEM.dong - 12} giờ tối, nghỉ thứ Hai</dd></div>
+    </dl>
+    <p class="hang-nut">
+      <a class="nut" href={`tel:${TIEM.sdt}`}>Gọi {so(TIEM.sdt)}</a>
+      <a class="nut-phu" href="#dat-lich">Đặt lịch</a>
+    </p>
+  </div>
+
+  <div class="ban" data-ban>
+    <div class="tay" role="img" aria-label="Bàn tay đang sơn thử bộ móng bạn chọn" data-tay data-da="2">
+      {/* Hai lớp: bàn tay có nhiều chỗ nhòe, vẽ một lần. Móng đổi liên tục nên nằm riêng cho máy yếu khỏi khựng. */}
+      <svg viewBox="42 26 590 744">
+        <g transform="translate(496 146)"><ChaiSon mau="" phan="bong" /></g>
+        <g set:html={veTay()} />
+        {NGON.map((n) => <g transform={CHO_MONG[n.id]} set:html={NEP_MONG} />)}
+      </svg>
+      <svg viewBox="42 26 590 744" class="lop-mong">
+        <g transform="translate(496 146)"><ChaiSon mau={mau(dau.mau).hex} phan="chai" /></g>
+        {VE.map((n) => (
+          <g class="ngon" transform={CHO_MONG[n.id]} data-ngon={n.id}>
+            <rect class="cham" x="-34" y="-122" width="68" height="166" rx="30" />
+            <path class="vong" d={vien(HINH[bo[n.id].dang])} data-vong />
+            <path class="vong-trong" d={vien(HINH[bo[n.id].dang])} data-vong />
+            <g data-mong set:html={veMong(bo[n.id], "tay-" + n.id)} />
+          </g>
+        ))}
+      </svg>
+    </div>
+    <fieldset class="da-chon" data-can-js>
+      <legend>Tông da</legend>
+      {DA.map((d) => <label title={d.ten}><input type="radio" name="da" value={d.id} checked={d.id === "2"} autocomplete="off" /><span class="cham-da" data-da={d.id}><span class="an">{d.ten}</span></span></label>)}
+    </fieldset>
+  </div>
+
+  <form class="khay" data-khay data-can-js data-mo="mau" aria-label="Chọn móng">
+    <fieldset class="chon-ngon">
+      <legend>Đang sơn <output data-loi="ngon">cả bàn</output></legend>
+      <div class="o-ngon">
+        <label><input type="radio" name="ngon" value="ca_ban" checked autocomplete="off" /><span class="o"><span class="hinh" data-ca-bo set:html={caBo(bo, "cb-")} /><span>Cả bàn</span></span></label>
+        {NGON.map((n) => <label><input type="radio" name="ngon" value={n.id} autocomplete="off" /><span class="o"><span class="hinh" data-o-ngon={n.id} set:html={oMong(bo[n.id], "ng-" + n.id)} /><span>{n.ten}</span></span></label>)}
+      </div>
+    </fieldset>
+    <div class="the" role="group" aria-label="Đổi gì">
+      {[["bo", "Bộ sẵn"], ["mau", "Màu"], ["dang", "Dáng"], ["hoa", "Họa tiết"]].map(([id, ten]) => <button type="button" data-the={id} aria-pressed={id === "mau" ? "true" : "false"}>{ten}</button>)}
+    </div>
+    <fieldset class="ngan" data-ngan="bo">
+      <legend>Bộ phối sẵn</legend>
+      <div class="o-bo">
+        {BO.map((b) => <button type="button" class="o" data-bo={b.id}><span class="hinh" set:html={caBo(b.bo, `b-${b.id}-`)} /><span>{b.ten}</span></button>)}
+        <button type="button" class="o" data-boc>
+          <span class="hinh xuc-xac"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9" transform="rotate(-12 24 24)" /><g transform="rotate(-12 24 24)"><circle cx="16" cy="16" r="3" /><circle cx="32" cy="16" r="3" /><circle cx="24" cy="24" r="3" /><circle cx="16" cy="32" r="3" /><circle cx="32" cy="32" r="3" /></g></svg></span>
+          <span>Bốc đại</span>
+        </button>
+      </div>
+    </fieldset>
+    <fieldset class="ngan" data-ngan="mau">
+      <legend>Màu <output data-loi="mau">mỗi ngón mỗi khác</output></legend>
+      <div class="o-mau">
+        {MAU.map((m) => <label title={`${m.ten}, ${m.ta}`}><input type="radio" name="mau" value={m.id} autocomplete="off" /><span class="o"><span class="hinh" data-o-mau={m.id} set:html={oMong({ dang: dau.dang, mau: m.id, hoa: "tron" }, "m-" + m.id)} /><span class="an">{m.ten}, {m.ta}</span></span></label>)}
+      </div>
+    </fieldset>
+    <fieldset class="ngan" data-ngan="dang">
+      <legend>Dáng <output data-loi="dang">{dang(dau.dang).ten}. {dang(dau.dang).loi}</output></legend>
+      <div class="o-dang">
+        {DANG.map((d) => <label><input type="radio" name="dang" value={d.id} checked={d.id === dau.dang} autocomplete="off" /><span class="o"><span class="hinh" data-o-dang={d.id} set:html={oMong({ dang: d.id, mau: dau.mau, hoa: "tron" }, "d-" + d.id)} /><span>{d.ten}</span></span></label>)}
+      </div>
+    </fieldset>
+    <fieldset class="ngan" data-ngan="hoa">
+      <legend>Họa tiết <output data-loi="hoa">mỗi ngón mỗi khác</output></legend>
+      <div class="o-hoa">
+        {HOA.map((h) => <label><input type="radio" name="hoa" value={h.id} autocomplete="off" /><span class="o"><span class="hinh" data-o-hoa={h.id} set:html={oMong({ dang: dau.dang, mau: dau.mau, hoa: h.id }, "h-" + h.id)} /><span>{h.ten}</span></span></label>)}
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="tong">
+    <div aria-live="polite">
+      <p>Bộ đang chọn, tính cả hai tay</p>
+      <p class="tong-tien"><strong data-gia>{tien(t.gia)}</strong> <span>chừng <span data-phut>{gio(t.phut)}</span></span></p>
+    </div>
+    <ul data-dong>{t.dong.map((d) => <li><span>{d.ten}</span> <span>{tien(d.gia)}</span></li>)}</ul>
+    <a class="nut" href="#dat-lich" data-dat>Đặt lịch bộ này</a>
+    <noscript><p>Muốn tự đổi màu, dáng, họa tiết thì bật JavaScript. Còn không thì cứ gọi, tiệm tư vấn qua điện thoại.</p></noscript>
+  </div>
+  <a class="theo" href="#dat-lich" data-theo hidden>
+    <span class="hinh" data-ca-bo set:html={caBo(bo, "th-")} />
+    <span><b data-gia>{tien(t.gia)}</b> <span data-phut>{gio(t.phut)}</span></span>
+    <span class="theo-nut">Đặt lịch</span>
+  </a>
+</section>

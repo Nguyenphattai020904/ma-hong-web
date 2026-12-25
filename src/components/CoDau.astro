@@ -1,0 +1,56 @@
+---
+// Buổi sáng ngày cưới: mỗi việc là một vệt phấn, dài bao nhiêu là làm lâu bấy nhiêu.
+import { SANG_CUOI, TRANG_DIEM } from "../tiem.mjs";
+import { tien } from "../tinh.mjs";
+import { longCo, vetCo, vetThu } from "../vet-co.mjs";
+
+const luc = (p) => `${5 + Math.floor(p / 60)}:${String(p % 60).padStart(2, "0")}`;
+---
+
+<section class="cuoi" id="co-dau" aria-labelledby="cuoi-ten">
+  <div class="cuoi-dau">
+    <h2 id="cuoi-ten">Rước dâu 8 giờ thì 5 giờ thợ tới</h2>
+    <p>Trang điểm và làm tóc cô dâu mất chừng ba tiếng. Vệt phấn nào dài thì việc đó lâu, nhìn vậy cho dễ canh giờ. Giờ rước khác thì lùi hết theo.</p>
+  </div>
+  <svg class="hop-phan" viewBox="0 0 420 330" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="p-phan" cx=".4" cy=".36" r=".75"><stop offset="0" stop-color="#fbb9bf" /><stop offset=".7" stop-color="#f093a3" /><stop offset="1" stop-color="#dc7389" /></radialGradient>
+      <linearGradient id="p-vanh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0df" /><stop offset=".35" stop-color="#e6b98f" /><stop offset=".6" stop-color="#fbe0c4" /><stop offset="1" stop-color="#b9805c" /></linearGradient>
+      <linearGradient id="p-can" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b2b52" /><stop offset=".3" stop-color="#b0628f" /><stop offset=".55" stop-color="#7c365f" /><stop offset="1" stop-color="#471737" /></linearGradient>
+      <linearGradient id="p-dai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9805c" /><stop offset=".3" stop-color="#ffeeda" /><stop offset=".6" stop-color="#dda87c" /><stop offset="1" stop-color="#94603f" /></linearGradient>
+      <filter id="p-mo" filterUnits="userSpaceOnUse" x="-120" y="-200" width="640" height="640"><feGaussianBlur stdDeviation="9" /></filter>
+    </defs>
+    <circle cx="156" cy="182" r="116" class="bong-hop" filter="url(#p-mo)" />
+    <circle cx="146" cy="166" r="118" fill="url(#p-vanh)" />
+    <circle cx="146" cy="166" r="104" fill="#a4566d" />
+    <circle cx="146" cy="168" r="101" fill="url(#p-phan)" />
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#e27f93" stroke-width="2.4" opacity=".75">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((g) => <path transform={`translate(146 168) rotate(${g})`} d="M0 -14C-22 -34 -22 -62 0 -84C22 -62 22 -34 0 -14ZM0 -26V-66" />)}
+        <circle cx="146" cy="168" r="92" />
+      </g>
+      <path d="M176 116C214 122 232 158 222 196S180 252 150 250" stroke="#f9c3c8" stroke-width="30" opacity=".62" filter="url(#p-mo)" />
+    </g>
+    <g transform="translate(262 158) rotate(-118)">
+      <g class="bong-hop" filter="url(#p-mo)" transform="translate(-16 10)"><rect x="-22" y="-100" width="44" height="260" rx="22" /></g>
+      <path d="M-19 0C-34 -46 -48 -74 -40 -84C-24 -112 24 -112 40 -84C48 -74 34 -46 19 0Z" fill="#a4685a" />
+      <g fill="none" stroke-linecap="round" set:html={longCo()} />
+      <path d="M-19 -2h38l-3 46h-32z" fill="url(#p-dai)" />
+      <path d="M-16 44h32c4 40 -2 100 -8 128q-8 9 -16 0c-6 -28 -12 -88 -8 -128z" fill="url(#p-can)" />
+    </g>
+  </svg>
+  <ol class="sang">
+    {SANG_CUOI.map(([bat, dai, viec, loi, tong]) => (
+      <li>
+        <time>{luc(bat)}</time>
+        <div class="viec"><b>{viec}</b><span>{loi}</span></div>
+        <div class="vet" set:html={vetCo(bat, dai, tong)} />
+        <span class="dai">{dai} phút</span>
+      </li>
+    ))}
+    <li class="xong"><time>8:00</time><div class="viec"><b>Nhà trai tới</b></div></li>
+  </ol>
+  <dl class="goi-cuoi">
+    {TRANG_DIEM.map((g, i) => <div><dt><span set:html={vetThu(g.tong, i * 31 + 5)} />{g.ten}</dt><dd><b>{tien(g.gia)}</b><span>{g.loi}</span></dd></div>)}
+  </dl>
+</section>

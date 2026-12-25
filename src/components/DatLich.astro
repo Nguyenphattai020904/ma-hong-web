@@ -1,0 +1,64 @@
+---
+// Đặt lịch: điền tới đâu tin nhắn bên cạnh đổi tới đó. Không gửi đi đâu.
+import { BO, TIEM, TRANG_DIEM } from "../tiem.mjs";
+import { gio, so, tien, tinh, tinNhan } from "../tinh.mjs";
+import { caBo } from "../ve-bo.mjs";
+
+const bo = BO[0].bo;
+const t = tinh(bo);
+const VIEC = [["mong", "Làm móng"], ["trang_diem", "Trang điểm"], ["ca_hai", "Cả hai"]];
+const BUOI = [["buổi sáng", "Sáng 8-11h"], ["buổi trưa", "Trưa 11-14h"], ["buổi chiều", "Chiều 14-17h"], ["buổi tối", "Tối 17-20h"]];
+---
+
+<section class="dat" id="dat-lich" aria-labelledby="dat-ten">
+  <div class="dat-dau">
+    <h2 id="dat-ten">Đặt lịch</h2>
+    <p><span data-can-js>Điền xong là có sẵn tin nhắn cho tiệm, khỏi ngồi tả từng ngón. </span>Gấp thì gọi <a href={`tel:${TIEM.sdt}`}>{so(TIEM.sdt)}</a>.</p>
+  </div>
+  <form novalidate data-dat-lich data-can-js aria-label="Đặt lịch">
+    <fieldset class="viec-chon">
+      <legend>Bạn muốn làm</legend>
+      {VIEC.map(([v, ten], i) => <label><input type="radio" name="viec" value={v} checked={!i} autocomplete="off" /><span class="o">{ten}</span></label>)}
+    </fieldset>
+    <p class="dong rong" data-goi hidden>
+      <label for="d-goi">Gói trang điểm</label>
+      <select id="d-goi" name="goi" autocomplete="off">{TRANG_DIEM.map((g) => <option value={`${g.ten.toLowerCase()}, ${tien(g.gia)}`} selected={g.ten === "Cô dâu tại nhà"}>{g.ten}, {tien(g.gia)}</option>)}</select>
+    </p>
+    <p class="dong">
+      <label for="d-ngay">Ngày</label>
+      <input id="d-ngay" name="ngay" type="date" autocomplete="off" aria-describedby="l-ngay" />
+      <span class="loi" id="l-ngay" data-loi-cua="ngay"></span>
+    </p>
+    <p class="dong">
+      <label for="d-buoi">Buổi</label>
+      <select id="d-buoi" name="buoi" autocomplete="off">{BUOI.map(([v, ten]) => <option value={v} selected={v === "buổi chiều"}>{ten}</option>)}</select>
+    </p>
+    <p class="dong">
+      <label for="d-ten">Tên bạn</label>
+      <input id="d-ten" name="ten" autocomplete="name" maxlength="50" aria-describedby="l-ten" />
+      <span class="loi" id="l-ten" data-loi-cua="ten"></span>
+    </p>
+    <p class="dong">
+      <label for="d-dt">Số điện thoại</label>
+      <input id="d-dt" name="dt" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="l-dt" />
+      <span class="loi" id="l-dt" data-loi-cua="dt"></span>
+    </p>
+    <p class="dong rong">
+      <label for="d-them">Dặn thêm <span>(không có thì bỏ trống)</span></label>
+      <textarea id="d-them" name="them" rows="2" maxlength="200" autocomplete="off"></textarea>
+    </p>
+    <button class="nut" type="submit">Nhắn Zalo cho tiệm</button>
+  </form>
+  <noscript><p class="dat-tat">Phần điền lịch cần JavaScript. Bạn gọi <a href={`tel:${TIEM.sdt}`}>{so(TIEM.sdt)}</a> giúp, tiệm ghi lịch qua điện thoại.</p></noscript>
+  <div class="may" data-can-js>
+    <p class="may-ten"><b>Tiệm {TIEM.ten}</b><span>Tin nhắn của bạn</span></p>
+    <div class="bong-chat" data-bong>
+      <div class="chat-bo" data-chat-bo><span class="hinh" data-ca-bo set:html={caBo(bo, "ch-")} /><span><b data-gia>{tien(t.gia)}</b><br /><span data-phut>{gio(t.phut)}</span></span></div>
+      <div data-tin>{tinNhan(bo, { buoi: "buổi chiều" }).map((d) => <p>{d}</p>)}</div>
+    </div>
+    <div class="ket" tabindex="-1" data-ket hidden>
+      <p><b>Tin chưa gửi đi đâu cả.</b> Đây là bản mẫu. Ở trang thật, bấm nút đó thì Zalo mở ra, có sẵn y tin này, khách chỉ việc bấm gửi.</p>
+      <p><button type="button" class="nut-phu" data-chep>Chép tin nhắn</button> <span role="status" data-chep-loi></span></p>
+    </div>
+  </div>
+</section>

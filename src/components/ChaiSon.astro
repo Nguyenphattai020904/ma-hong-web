@@ -1,0 +1,24 @@
+---
+// Chai sơn 92 x 238, đặt trong một <svg>. phan: "bong" chỉ bóng đổ, "chai" chỉ cái chai, bỏ trống là cả hai.
+interface Props {
+  mau: string;
+  phan?: "bong" | "chai";
+}
+const { mau, phan } = Astro.props;
+const nuoc = "M7 154q39 -9 78 0v64a13 13 0 0 1-13 13H20a13 13 0 0 1-13-13z";
+---
+
+{phan !== "chai" && <path class="chai-bong" d="M14 142h88v92a16 16 0 0 1-16 16H28a16 16 0 0 1-16-16zM38 12h36l6 122H34z" />}
+{phan !== "bong" && (
+  <g>
+    <rect y="126" width="92" height="112" rx="17" class="thuy-tinh" />
+    <path d={nuoc} fill={mau} data-chai-mau />
+    <path d={nuoc} class="chai-khoi" />
+    <rect x="30" y="112" width="32" height="18" rx="3" class="co-chai" />
+    <path d="M28 0q18 -8 36 0l5 112q-23 7 -46 0z" class="nap" />
+    <path d="M35 6q3 -2 6 -2l-1 100q-5 0 -8 -1z" class="nap-sang" />
+    <ellipse cx="46" cy="194" rx="31" ry="18" class="nhan" />
+    <text x="46" y="198.500" text-anchor="middle" class="nhan-chu">Má Hồng</text>
+    <path d="M10 142q-3 40 0 84" class="chai-sang" />
+  </g>
+)}

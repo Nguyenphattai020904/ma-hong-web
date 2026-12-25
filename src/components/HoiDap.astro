@@ -1,0 +1,17 @@
+---
+import { HOI, MAU, TIEM } from "../tiem.mjs";
+import ChaiSon from "./ChaiSon.astro";
+
+const KE = ["dao_ngam", "la_dua", "dau_biec", "chom_chom"].map((id) => MAU.find((m) => m.id === id)!.hex);
+---
+
+<section class="hoi" aria-labelledby="hoi-ten">
+  <div class="hoi-dau">
+    <h2 id="hoi-ten">Khách hay hỏi</h2>
+    <p>Tiệm mở {TIEM.mo} giờ sáng tới {TIEM.dong - 12} giờ tối, thứ Hai nghỉ. Thứ Bảy, Chủ nhật hay kẹt ghế, nhắn trước một ngày cho chắc.</p>
+    <svg class="ke" viewBox="0 -8 470 262" aria-hidden="true" focusable="false">
+      {KE.map((m, i) => <g transform={`translate(${6 + i * 116} 0)`}><ChaiSon mau={m} /></g>)}
+    </svg>
+  </div>
+  <dl>{HOI.map(([h, d]) => <div><dt>{h}</dt><dd>{d}</dd></div>)}</dl>
+</section>

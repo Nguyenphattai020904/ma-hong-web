@@ -1,0 +1,30 @@
+---
+// Bảng giá nằm trên chiếc khăn lót tay. Hàng móng mẫu đứng trên vạch chỉ của khăn.
+import { BANG_GIA, HOA } from "../tiem.mjs";
+import { gio, tien } from "../tinh.mjs";
+import { oMong } from "../ve-bo.mjs";
+
+const MAU_THU = { dau_trang: "dau_sua", loang: "khoai_mon", nhu: "suong_sao", mat_meo: "dau_biec", chi_vang: "ot_chin", van_da: "suong_sa", dinh_da: "bac_xiu", hoa: "dau_tam" };
+---
+
+<section class="khan ren" id="bang-gia" aria-labelledby="gia-ten">
+  <div class="gia-dau">
+    <h2 id="gia-ten">Bảng giá</h2>
+    <p>Giá đã gồm công, sơn và đồ dùng một lần. Làm thêm gì thì thợ báo tiền trước khi làm.</p>
+  </div>
+  <div class="gia-cot">
+    {[["Tay", BANG_GIA.tay], ["Chân", BANG_GIA.chan]].map(([ten, ds]) => (
+      <table>
+        <caption>{ten}</caption>
+        <thead class="an"><tr><th scope="col">Món</th><th scope="col">Thời gian</th><th scope="col">Giá</th></tr></thead>
+        <tbody>{ds.map(([mon, gia, phut]) => <tr><th scope="row">{mon}</th><td>{gio(phut)}</td><td>{tien(gia)}</td></tr>)}</tbody>
+      </table>
+    ))}
+  </div>
+  <div class="gia-them">
+    <h3>Vẽ thêm, tính theo từng ngón</h3>
+    <ul>
+      {HOA.filter((h) => h.gia).map((h) => <li><span class="hinh" set:html={oMong({ dang: "bau", mau: MAU_THU[h.id], hoa: h.id }, "gia-" + h.id)} /><b>{h.ten}</b><span>{tien(h.gia)}</span></li>)}
+    </ul>
+  </div>
+</section>
