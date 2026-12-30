@@ -8,9 +8,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "kiem": "node kiem/bo-mong.mjs"
+    "kiem": "node kiem/bo-mong.mjs && node kiem/chung.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

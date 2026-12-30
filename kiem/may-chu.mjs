@@ -2,9 +2,8 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
 
-const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
 const root = path.resolve(import.meta.dirname, "../dist");
 const KIEU = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 const headers = Object.fromEntries(fs.readFileSync(root + "/_headers", "utf8").split(/\r?\n/).filter((l) => /^\s+[\w-]+:/.test(l)).map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]));

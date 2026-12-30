@@ -11,7 +11,7 @@ Sơn thử màu, dáng, họa tiết ngay trên bàn tay vẽ, ra giá và thờ
 - **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
 - **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
 
-Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+**Dùng agent (Claude Code, Codex…) để sửa web này:** mở thư mục này rồi giao việc. Claude Code tự đọc `CLAUDE.md`; agent khác thì bảo nó "đọc README.md và AGENTS.md rồi làm".
 
 ---
 
@@ -24,8 +24,15 @@ npm install
 npm run dev -- --port 4327
 npm run build
 npm run kiem                                        # bài thử riêng, chạy sau khi build
-node D:/TAI/landing-chung/kiem.mjs ma-hong-web      # bộ kiểm chung
+node kiem/chung.mjs      # bộ kiểm chung
 ```
+
+## Thiết kế theo ý nào
+
+- **Khách của trang:** chị em muốn biết bộ móng lên tay mình ra sao, bao nhiêu tiền, ngồi mấy tiếng, trước khi ra tiệm.
+- **Điểm nhấn:** thử màu, dáng, họa tiết cho từng ngón ngay trên bàn tay, đổi được tông da; giá và thời gian chạy theo.
+- **Nhìn:** mặt bàn tiệm nail tím phấn, khăn lót tay vàng kem, chữ màu mận chín. Mềm mà không trẻ con. Chữ Sansita Swashed và Afacad.
+- **Giữ nguyên khi sửa:** bàn tay dựng từ khung xương, sửa ở `src/ban-tay.mjs` chứ đừng vẽ đè. Pastel cho nền, chữ luôn đậm.
 
 ## Sửa ở đâu
 
