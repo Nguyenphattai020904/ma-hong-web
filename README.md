@@ -1,4 +1,19 @@
-# Má Hồng
+# Má Hồng, tiệm nail
+
+**Xem demo: https://nail.nguyenphattai.id.vn**
+
+[![Má Hồng, tiệm nail](public/chia-se.jpg)](https://nail.nguyenphattai.id.vn)
+
+Sơn thử màu, dáng, họa tiết ngay trên bàn tay vẽ, ra giá và thời gian làm.
+
+- **Công nghệ:** Astro, CSS thuần, JavaScript, SVG, Cloudflare Workers
+- **Người làm:** Nguyễn Phát Tài, https://nguyenphattai.id.vn
+- **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
+- **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
+
+Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+
+---
 
 Landing page mẫu cho tiệm nail có nhận trang điểm cô dâu. Thương hiệu giả định, không nhận khách thật. Astro, trang tĩnh, CSS thuần, không thư viện ngoài.
 
